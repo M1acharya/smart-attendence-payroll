@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>My Attendance (Recent)</h2>
+  <table>
+    <thead><tr>
+      <th>Date</th>
+      <th>Clock In</th><th>Clock Out</th></tr></thead>
+    <tbody>
+      {% for r in logs %}
+        <tr>
+          <td>{{ r.date }}</td>
+          <td>{{ r.clock_in or '-' }}</td>
+          <td>{{ r.clock_out or '-' }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

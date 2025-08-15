@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Employee Self-Service</h2>
+  <p>Use the buttons below to clock in/out and manage your attendance.</p>
+  <form method="POST" action="{{ url_for('clock_in') }}">
+    <button type="submit">Clock In</button>
+  </form><br>
+  <form method="POST" action="{{ url_for('clock_out') }}">
+    <button type="submit" class="secondary">Clock Out</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Request Leave</h3>
+  <form method="POST" action="{{ url_for('leave_request') }}" class="row">
+    <input type="date" name="date" required>
+    <select name="type">
+      <option>Casual</option>
+      <option>Sick</option>
+      <option>Earned</option>
+    </select>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<section class="card">
+  <a href="{{ url_for('employee_attendance') }}" class="link">View my recent attendance →</a>
+</section>
+{% endblock %}

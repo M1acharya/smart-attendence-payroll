@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Admin Dashboard</h2>
+  <div class="row">
+    <input type="date" id="todayInput">
+    <button id="loadToday">Load Today's Attendance</button>
+  </div>
+  <table id="todayTable">
+    <thead><tr><th>Employee</th><th>Date</th><th>Clock In</th><th>Clock Out</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h3>Payroll Preview</h3>
+  <div class="row">
+    <input type="month" id="monthInput">
+    <button id="runPreview">Run</button>
+  </div>
+  <table id="payrollTable">
+    <thead><tr><th>Employee</th><th>Worked Days</th><th>Overtime (h)</th><th>Under-time (h)</th><th>Adjustment</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h3>Leave Requests</h3>
+  <button id="loadLeaves">Load</button>
+  <pre id="leavesOut"></pre>
+</section>
+{% endblock %}
